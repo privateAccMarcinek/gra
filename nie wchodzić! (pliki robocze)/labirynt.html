@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Labirynt</title>
+    <link rel="icon" type="image/png" href="./zdjecia/serce.png">
+    <link rel="stylesheet" href="stylLabirynt.css">
+    <link rel="stylesheet" href="stylPowrot.css">
+</head>
+<body>
+    <a class="powrot-do-menu" href="../OTWÓRZ MNIE.html">Powrót</a>
+    <div>
+        <nav>
+            <h1>Wybierz tryb grania</h1>
+            <p>Zalecany jest trudniejszy poziom :)</p>
+        </nav>
+        <input type="button" value="Łatwy" onclick="wybórTrudnosci(1)">
+        <input type="button" value="Trudny" onclick="wybórTrudnosci(2)">
+    </div>
+    
+    <section>
+        <main></main>
+    </section>
+
+    <nav class="wygrana" hidden>
+        <h2>Wygrałaś wszystkie poziomy!</h2>
+        <p>Odpowiedź na tę część: <i><strong>34</strong></i></p>
+        <button onclick="window.location.reload()">Wracamy</button>
+    </nav>
+
+    <script src="labiryntJs.js"></script>
+</body>
+</html>

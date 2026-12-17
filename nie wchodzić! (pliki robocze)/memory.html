@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kafelki (memory)</title>
+    <link rel="icon" type="image/png" href="./zdjecia/serce.png">
+    <link rel="stylesheet" href="stylMemory.css">
+    <link rel="stylesheet" href="stylPowrot.css">
+</head>
+<body>
+    <a class="powrot-do-menu" href="../OTWÓRZ MNIE.html">Powrót</a>
+    <main>
+    </main>
+    <p id="timer" hidden>Czas w sekundach: 0</p>
+    <section hidden>
+        <p>Twoje najlepsze czasy</p>
+        <img src="./zdjecia/prezent.png" id="prezent" hidden onclick="odpowiedz()">
+        <img src="./zdjecia/lampka.png" id="lampka" onclick="podpowiedz()">
+        <ol>
+        </ol>
+        
+        <div id="przyciski">
+            <button onclick="window.location.reload()" id="refresh">Zagraj ponownie</button>
+            <button onclick="resetujWszystkieCzasy()" id="usun">Usuń wszystkie czasy</button>
+        </div>
+    </section>
+    
+    <script src="skrypt.js"></script>
+</body>
+</html>

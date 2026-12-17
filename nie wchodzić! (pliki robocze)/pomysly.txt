@@ -1,0 +1,37 @@
+Jedna strona główna z odnośnikami do rozwiązywania zagadek
+
+NA ŚRODKU NAPIS COŚ W STYLU ZAKONCZENIE I PO KLIKNIECIU ODNOSNIK DO KODU OSTATECZNEGO 1124
+
+Gry: odwracanie kafelków 6x5, labirynt (?), coś ze stronką o miłości z Martą, krzyżówka, coś związanego z web developerką (konsola, klikanie, kminienie)
+
+
+1) odwracanie kafelków 6x5
+2) coś związanego z web developerką (konsola, klikanie, kminienie)
+3) labirynt (?)
+4) coś ze stronką o miłości z Martą
+5) krzyżówka
+
+
+37.5% 37.5% 25%
+25% 50% 25%
+40% 60%
+
+28 vw
+40 vw
+32 vw
+
+KRZYZOWKA
+
+	B	U	BBLETEA
+	GARBA	R	Y
+	P	O	ZNAŃ
+		D	WUDZIESTY
+	STR	Z	AŁA
+GKMGRUDZ	I	ADZ
+	A	N	IA
+	PAR	K	TRAMPOLIN
+	S	I	ŁOWNIA
+
+H9
+L8 1 P9
+18x9

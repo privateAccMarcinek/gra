@@ -1,0 +1,435 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 92px 24px 40px;
+    background:
+        radial-gradient(circle at 50% 0, rgba(102, 171, 71, 0.2), transparent 38%),
+        linear-gradient(145deg, #252b22, #101310 72%);
+    color: #f1f3eb;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.powrot {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 2;
+    padding: 10px 16px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    background: #e0ead8;
+    box-shadow: 0 7px 0 #344b2e;
+    color: #192116;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.powrot:hover {
+    background: #b6d59f;
+}
+
+.powrot:active {
+    box-shadow: none;
+    transform: translateY(7px);
+}
+
+main {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.naglowek {
+    margin-bottom: 24px;
+    padding: 28px clamp(22px, 4vw, 42px);
+    border: 1px solid rgba(201, 224, 185, 0.25);
+    border-radius: 24px;
+    background: rgba(13, 19, 13, 0.82);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+.etykieta {
+    margin: 0 0 8px;
+    color: #a7d782;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.naglowek h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.naglowek > p:not(.etykieta) {
+    margin: 10px 0 0;
+    color: #c8d0c0;
+    line-height: 1.5;
+}
+
+#postep {
+    font-weight: 700;
+}
+
+.moduly {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.modul {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid rgba(201, 224, 185, 0.22);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(40, 47, 38, 0.98), rgba(19, 23, 18, 0.98));
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.modul-naglowek {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.modul-naglowek span {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(167, 215, 130, 0.5);
+    border-radius: 50%;
+    background: rgba(100, 145, 71, 0.18);
+    color: #bce69a;
+    font-weight: 800;
+}
+
+.modul h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.instrukcja {
+    min-height: 48px;
+    margin: 0 0 16px;
+    color: #d0d6ca;
+    line-height: 1.45;
+}
+
+.przycisk-testowy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 8px solid #788074;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #424941, #252a24);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12), 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.przycisk-wiersz {
+    display: flex;
+    min-width: 0;
+    min-height: 62px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.kolor-przycisku {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border: 3px solid rgba(0, 0, 0, 0.55);
+    border-radius: 50%;
+    background: var(--kolor-przycisku);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 0 1px 3px #000;
+}
+
+.etykieta-przycisku {
+    min-width: 0;
+    color: #f1f3eb;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.reguly-przycisku {
+    margin: 0 0 18px;
+    padding-left: 22px;
+    color: #e2e7dc;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.reguly-przycisku li + li {
+    margin-top: 5px;
+}
+
+.wylosowane-kolory {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    margin: 8px 0 16px;
+}
+
+.kafelek-koloru {
+    display: grid;
+    min-width: 0;
+    height: 54px;
+    place-items: center;
+    border: 3px solid #838982;
+    border-radius: 10px;
+    background: var(--kolor-kafelka);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.mapa-kolorow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.wartosc-koloru {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #dce3d6;
+    font-size: 0.86rem;
+}
+
+.wartosc-koloru strong {
+    color: #c6e7ad;
+    font-size: 1rem;
+}
+
+.sekwencja {
+    display: flex;
+    min-height: 118px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 1px solid rgba(167, 215, 130, 0.22);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.24);
+    color: #d6f1c0;
+    font-size: clamp(0.9rem, 1.8vw, 1.35rem);
+    font-weight: 800;
+    text-align: center;
+}
+
+.formularz-modulu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.formularz-modulu label {
+    color: #e1e6db;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.wiersz-odpowiedzi {
+    display: flex;
+    gap: 8px;
+}
+
+.wiersz-odpowiedzi input {
+    width: 90px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #929c8c;
+    border-radius: 10px;
+    background: #f3f5ef;
+    color: #172016;
+    font: inherit;
+    font-weight: 700;
+}
+
+.wiersz-odpowiedzi button,
+.zwyciestwo button {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    background: #8db86e;
+    color: #14200f;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 140ms ease, transform 140ms ease;
+}
+
+.wiersz-odpowiedzi button:hover,
+.zwyciestwo button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.wiersz-odpowiedzi button:disabled {
+    cursor: default;
+    filter: none;
+    opacity: 0.6;
+    transform: none;
+}
+
+.informacja {
+    min-height: 22px;
+    margin: 0;
+    color: #ffb6a8;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.informacja.sukces {
+    color: #bce69a;
+}
+
+.modul.rozwiazany {
+    border-color: rgba(167, 215, 130, 0.68);
+    box-shadow: 0 0 0 2px rgba(116, 164, 87, 0.18), 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.zwyciestwo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1001;
+    width: min(680px, calc(100vw - 32px));
+    margin: 0;
+    padding: 36px 28px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(190, 230, 154, 0.55);
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(59, 91, 43, 0.96), rgba(20, 32, 18, 0.98));
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.68);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+body.wygrana-aktywna::before {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.wygrana-aktywna .zwyciestwo {
+    animation: spadanie 0.8s ease-out both;
+}
+
+@keyframes spadanie {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -150%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.zwyciestwo h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.zwyciestwo > p:not(.etykieta) {
+    margin: 0 0 18px;
+    color: #e1ead9;
+}
+
+.zwyciestwo[hidden] {
+    display: none;
+}
+
+:focus-visible {
+    outline: 3px solid #f1d27b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .moduly {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    body {
+        padding: 82px 14px 28px;
+    }
+
+    .powrot {
+        top: 16px;
+        left: 14px;
+    }
+
+    .moduly {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modul {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    body.wygrana-aktywna .zwyciestwo {
+        animation: none;
+    }
+}
+body {
+    animation: pojawianie 1s ease;
+}
+@keyframes pojawianie {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

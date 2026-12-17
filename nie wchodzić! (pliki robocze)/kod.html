@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ostateczne starcie</title>
+    <link rel="icon" type="image/png" href="./zdjecia/serce.png">
+    <link rel="stylesheet" href="stylKod.css">
+    <link rel="stylesheet" href="stylPowrot.css">
+</head>
+<body>
+    <main>
+        <a class="powrot-do-menu" href="../OTWÓRZ MNIE.html">Powrót</a>
+        <form id="formularz-kodu">
+            <fieldset>
+                <label for="kod">Wpisz kod do finału</label>
+                <input type="text" inputmode="numeric" autocomplete="off" id="kod" required aria-describedby="komunikat"><br>
+                <input type="submit" value="Sprawdź kod">
+                <p class="komunikat" id="komunikat" role="status" aria-live="polite"></p>
+            </fieldset>
+        </form>
+    </main>
+    <div class="celebracja" id="celebracja" aria-hidden="true">
+        <div class="serca" aria-hidden="true">
+            <span>♥</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+            <span>♥</span><span>✦</span><span>♥</span><span>♥</span><span>✦</span>
+        </div>
+        <section class="karta-finalowa" aria-labelledby="tytul-finalowy">
+            <p class="etykieta-finalowa">KOD 2012 ODPALONY</p>
+            <h1 id="tytul-finalowy" tabindex="-1">Udało się!</h1>
+            <p>Niespodzianka zaraz się zacznie...</p>
+            <div class="pasek-energii" aria-hidden="true"><span></span></div>
+        </section>
+    </div>
+    <script>
+        const formularz = document.querySelector('#formularz-kodu')
+        const poleKodu = document.querySelector('#kod')
+        const komunikat = document.querySelector('#komunikat')
+        const celebracja = document.querySelector('#celebracja')
+
+        formularz.addEventListener('submit', event => {
+            event.preventDefault()
+
+            if (poleKodu.value.trim() !== '2012') {
+                komunikat.textContent = 'Kod jest niepoprawny!'
+                komunikat.classList.add('blad')
+                poleKodu.setAttribute('aria-invalid', 'true')
+                poleKodu.focus()
+                return
+            }
+
+            komunikat.textContent = 'Kod poprawny! Otwieram niespodziankę...'
+            komunikat.classList.remove('blad')
+            poleKodu.removeAttribute('aria-invalid')
+            formularz.querySelector('fieldset').disabled = true
+            celebracja.setAttribute('aria-hidden', 'false')
+            celebracja.classList.add('aktywna')
+            document.querySelector('#tytul-finalowy').focus()
+
+            const opoznienie = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 3200
+            window.setTimeout(() => {
+                window.location.assign('./finał.html')
+            }, opoznienie)
+        })
+
+        poleKodu.addEventListener('input', () => {
+            komunikat.textContent = ''
+            komunikat.classList.remove('blad')
+            poleKodu.removeAttribute('aria-invalid')
+        })
+    </script>
+</body>
+</html>

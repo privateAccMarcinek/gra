@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wyczucie tempa</title>
+    <link rel="icon" type="image/png" href="./zdjecia/serce.png">
+    <link rel="stylesheet" href="stylKlik.css">
+    <link rel="stylesheet" href="stylPowrot.css">
+</head>
+<body>
+    <nav>
+        <a class="powrot-do-menu" href="../OTWÓRZ MNIE.html">Powrót</a>
+    </nav>
+    <main>
+        <section>
+            <h1>Wybierz jedną z dostępnych piosenek</h1>
+            <p>Klikaj w każdy bit, na intuicję. Duża podpowiedź wskazuje moment kliknięcia i pozostaje podświetlona aż do kliknięcia.</p>
+        </section>
+        <div class="piosenki">
+            <article class="piosenka">
+                <input type="button" onclick="piosenka(1)" value='"Sto lat!"'>
+                <p class="wynik-piosenki" id="najlepszyWynik-1"><span>Najlepszy wynik</span><strong>Brak rekordu</strong></p>
+            </article>
+            <article class="piosenka">
+                <input type="button" onclick="piosenka(2)" value='"Na jednej z dzikich plaż"'>
+                <p class="wynik-piosenki" id="najlepszyWynik-2"><span>Najlepszy wynik</span><strong>Brak rekordu</strong></p>
+            </article>
+            <article class="piosenka">
+                <input type="button" onclick="piosenka(3)" value='"Palma de Mallorca"'>
+                <p class="wynik-piosenki" id="najlepszyWynik-3"><span>Najlepszy wynik</span><strong>Brak rekordu</strong></p>
+            </article>
+        </div>
+        <aside>
+            <input type="button" value="START" id="przycisk">
+        </aside>
+    </main>
+    <button id="resetOsiagniec" class="powrot-do-menu reset-osiagniec" type="button">Reset osiągnięć</button>
+    <div id="panelNagrody" class="panel-nagrody" role="dialog" aria-modal="true" aria-labelledby="tytulNagrody" hidden>
+        <div class="okno-nagrody">
+            <h2 id="tytulNagrody">Gratulacje!</h2>
+            <p>Ukończono wszystkie trzy utwory z łącznym odchyleniem poniżej 200 ms.</p>
+            <p id="wynikLaczny"></p>
+            <p>Wynikiem tego zadania jest <strong>41</strong></p>
+            <img class="obraz-nagrody" src="./zdjecia/prezent.png" alt="Nagroda: prezent">
+            <button id="zamknijNagrode" type="button">Zamknij</button>
+        </div>
+    </div>
+    <script src="skryptPiosenka.js"></script>
+</body>
+</html>

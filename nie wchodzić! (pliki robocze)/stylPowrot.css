@@ -1,0 +1,49 @@
+.powrot-do-menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 31;
+    display: inline-flex;
+    box-sizing: border-box;
+    height: 42px;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+    background: #e8ebe4;
+    box-shadow: 0 5px 0 #42463f;
+    color: #20251e;
+    font: 700 1rem/1.2 "Segoe UI", system-ui, sans-serif;
+    text-decoration: none;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.powrot-do-menu:hover {
+    background: #f5f7ef;
+    transform: translateY(-1px);
+}
+
+.powrot-do-menu:active {
+    box-shadow: 0 1px 0 #42463f;
+    transform: translateY(4px);
+}
+
+.powrot-do-menu:focus-visible {
+    outline: 3px solid #f1d27b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .powrot-do-menu {
+        top: 14px;
+        left: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .powrot-do-menu {
+        transition-duration: 0.01ms;
+    }
+}

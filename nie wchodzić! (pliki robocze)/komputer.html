@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Łamigłówki</title>
+    <link rel="icon" type="image/png" href="./zdjecia/serce.png">
+    <link rel="stylesheet" href="stylKomputer.css">
+    <link rel="stylesheet" href="stylPowrot.css">
+</head>
+<body>
+    <a class="powrot-do-menu" href="../OTWÓRZ MNIE.html">Powrót</a>
+    <main>
+        <header class="naglowek">
+            <p class="etykieta">TRYB SYSTEMOWY</p>
+            <h1>Panel komputera</h1>
+            <p>Rozwiąż trzy losowe moduły, wpisując właściwe liczby.</p>
+            <p id="postep" aria-live="polite">Rozwiązane moduły: 0/3</p>
+        </header>
+
+        <section class="moduly" aria-label="Losowe łamigłówki">
+            <article class="modul" id="modul-przycisk">
+                <header class="modul-naglowek">
+                    <span>01</span>
+                    <h2>Przycisk</h2>
+                </header>
+                <p class="instrukcja">Dla każdego z czterech przycisków znajdź pierwszą pasującą regułę, a potem zsumuj wartości.</p>
+                <div class="przycisk-testowy" id="przyciskTestowy" aria-label="Cztery wylosowane przyciski"></div>
+                <ol class="reguly-przycisku">
+                    <li>Jeśli napis to „ALARM”, wartość wynosi <strong>6</strong>.</li>
+                    <li>W przeciwnym razie, jeśli przycisk jest żółty, wartość wynosi <strong>4</strong>.</li>
+                    <li>W przeciwnym razie, jeśli ma symbol trójkąta, wartość wynosi <strong>3</strong>.</li>
+                    <li>W przeciwnym razie, jeśli nie ma napisu, wartość wynosi <strong>2</strong>.</li>
+                    <li>W pozostałych przypadkach wartość wynosi <strong>1</strong>.</li>
+                </ol>
+                <form class="formularz-modulu" data-modul="przycisk">
+                    <label for="odpowiedzPrzycisk">Jaka jest suma czterech wartości?</label>
+                    <div class="wiersz-odpowiedzi">
+                        <input id="odpowiedzPrzycisk" type="number" min="4" max="24" required>
+                        <button type="submit">Zatwierdź</button>
+                    </div>
+                    <p class="informacja" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="modul" id="modul-kolory">
+                <header class="modul-naglowek">
+                    <span>02</span>
+                    <h2>Kolory</h2>
+                </header>
+                <p class="instrukcja">Odczytaj pięć wartości z mapy, a potem oblicz: wartość 1 × wartość 2 + wartość 3 × wartość 4 + wartość 5. Pamiętaj o kolejności działań.</p>
+                <div class="wylosowane-kolory" id="wylosowaneKolory" aria-label="Wylosowane kafelki"></div>
+                <div class="mapa-kolorow" id="mapaKolorow" aria-label="Tabela wartości kolorów"></div>
+                <form class="formularz-modulu" data-modul="kolory">
+                    <label for="odpowiedzKolory">Jaki wynik otrzymasz?</label>
+                    <div class="wiersz-odpowiedzi">
+                        <input id="odpowiedzKolory" type="number" min="3" max="171" required>
+                        <button type="submit">Zatwierdź</button>
+                    </div>
+                    <p class="informacja" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="modul" id="modul-sekwencji">
+                <header class="modul-naglowek">
+                    <span>03</span>
+                    <h2>Sekwencja</h2>
+                </header>
+                <p class="instrukcja">Przyrosty między liczbami też rosną regularnie. Ustal, o ile zmienia się przyrost, i oblicz kolejny element.</p>
+                <div class="sekwencja" id="sekwencja" aria-label="Losowa sekwencja liczb"></div>
+                <form class="formularz-modulu" data-modul="sekwencja">
+                    <label for="odpowiedzSekwencja">Jaka liczba jest następna?</label>
+                    <div class="wiersz-odpowiedzi">
+                        <input id="odpowiedzSekwencja" type="number" min="0" max="99" required>
+                        <button type="submit">Zatwierdź</button>
+                    </div>
+                    <p class="informacja" role="status" aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+
+        <section class="zwyciestwo" id="zwyciestwo" role="dialog" aria-modal="true" aria-labelledby="tytulZwyciestwa" tabindex="-1" hidden>
+            <p class="etykieta">WSZYSTKIE MODUŁY ROZWIĄZANE</p>
+            <h2 id="tytulZwyciestwa">Komputer odblokowany!</h2>
+            <p>Udało Ci się rozwiązać wszystkie trzy łamigłówki.</p>
+            <p>Odpowiedź na tę część zadania: <strong>583</strong></p>
+            <button type="button" id="wracamDoMenu">Wracamy</button>
+        </section>
+    </main>
+    <script src="komputer.js"></script>
+</body>
+</html>
