@@ -181,6 +181,7 @@ nav a:focus-visible {
         margin: 0;
         padding: 12px;
         transform: none;
+        background-image: none;
     }
     nav div {
         width: 100%;
@@ -215,6 +216,7 @@ nav a:focus-visible {
     nav {
         grid-column: 1;
         box-sizing: border-box;
+        background-image: none;
     }
     header, menu, aside, section, article, footer {
         min-height: 165px;
