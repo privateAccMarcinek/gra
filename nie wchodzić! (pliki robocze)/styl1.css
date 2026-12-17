@@ -221,6 +221,12 @@ nav a:focus-visible {
         padding: 12px;
         background-size: 92% auto;
     }
+    nav h1 {
+        margin-bottom: 8px;
+        font-size: clamp(2rem, 9.5vw, 2.8rem);
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

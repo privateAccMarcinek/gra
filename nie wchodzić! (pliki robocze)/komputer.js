@@ -85,7 +85,7 @@ const wracamDoMenu = document.querySelector('#wracamDoMenu')
 let rozwiazaneModuly = 0
 
 wracamDoMenu.addEventListener('click', () => {
-    window.location.href = '../OTWÓRZ MNIE.html'
+    window.location.href = '../index.html'
 })
 
 zwyciestwo.addEventListener('keydown', event => {
