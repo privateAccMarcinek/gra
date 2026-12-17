@@ -71,11 +71,15 @@ nav div {
     margin: 20px;
     border: 6px solid black;
     border-radius: 130px;
-    background-image: url(./zdjecia/ramka1.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 80% auto;
     animation: pushin 2s infinite ease;
+}
+@media (min-width: 1101px) {
+    nav div {
+        background-image: url(./zdjecia/ramka1.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 80% auto;
+    }
 }
 footer div {
     text-align: center;
