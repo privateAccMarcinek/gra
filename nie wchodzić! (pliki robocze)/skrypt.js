@@ -103,8 +103,8 @@ function odkrywanie(karta) {
             setTimeout(() => {
                 zamykaneKarty.forEach(karta => ustawObrazKarty(karta, false))
                 resetujTure()
-            }, 550)
-        }, 1000)
+            }, 250)
+        }, 500)
     }
 }
 
@@ -159,10 +159,10 @@ function czasyFunkcja() {
 }
 function sprawdzenie() {
     const czasy = pobierzCzasy()
-    prezent.hidden = czasy.length === 0 || czasy[0] >= 50
+    prezent.hidden = czasy.length === 0 || czasy[0] >= 80
 }
 function podpowiedz() {
-    alert('\nŻeby zwyciężyć w tej grze, musisz zejść poniżej\n\n50 sekund!')
+    alert('\nŻeby zwyciężyć w tej grze, musisz zejść poniżej\n\n80 sekund!')
 }
 function odpowiedz() {
     alert('\nGRATULACJE!\n\nZwyciężyłaś w tym zadaniu.\nOdpowiedź: 12')
